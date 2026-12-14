@@ -5,3 +5,10 @@ Route::resource('categories',CategoryController::class)->only('store','update','
 Route::post('polls/{poll}/links',[LinkController::class,'store']);
 Route::patch('links/{link}',[LinkController::class,'toggle']);
 Route::delete('links/{link}',[LinkController::class,'destroy']);
+Route::get('polls/create',[PollController::class,'edit']);
+Route::get('polls/{poll}/edit',[PollController::class,'edit']);
+Route::post('polls',[PollController::class,'save']);
+Route::put('polls/{poll}',[PollController::class,'save']);
+Route::delete('polls/{poll}',[PollController::class,'destroy']);
+Route::post('polls/{poll}/copy',[PollController::class,'copy']);
+Route::patch('polls/{poll}/status',[PollController::class,'status']);
