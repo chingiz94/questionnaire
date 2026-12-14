@@ -1,0 +1,1 @@
+<a class="logo" href="/admin"><svg width="43" height="30" viewBox="0 0 48 32" fill="currentColor" aria-hidden="true"><path d="M0 29 6 15h9L9 29zm13 0L23 5h9L22 29zm13 0 8-19h9l-8 19z"/></svg>Admin Polls</a>
