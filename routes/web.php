@@ -1,1 +1,18 @@
 <?php
+use Illuminate\Support\Facades\Route;
+use App\Models\Poll;
+use App\Http\Controllers\{LoginController,PollController,CategoryController,LinkController,PublicController,ReportController,TokenController};
+
+Route::redirect('/','/admin');
+Route::prefix('admin')->group(function(){
+Route::view('login','login')->name('login');
+Route::post('login',[LoginController::class,'store']);
+Route::middleware('auth')->group(function(){
+Route::redirect('/','/admin/polls');
+Route::post('logout',[LoginController::class,'destroy']);
+require __DIR__.'/read.php';
+Route::middleware('can:manage,'.Poll::class)->group(function(){
+require __DIR__.'/manage.php';
+});
+});
+});
