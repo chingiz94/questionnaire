@@ -10,6 +10,9 @@ public function responses(FilterRequest $request,Poll $poll){
 $items=Statistics::filtered($poll,$request->validated())->with(['link','answers.selections'])->latest('id')->paginate(20)->withQueryString();
 return view('responses',compact('items','poll'));
 }
+public function export(FilterRequest $request,Poll $poll,Export $export){
+return response()->streamDownload(fn()=>$export->write($poll,$request->validated(),fopen('php://output','wb')),'poll-'.$poll->id.'.csv',['Content-Type'=>'text/csv; charset=utf-8']);
+}
 public function exclude(Submission $submission){
 abort_if($submission->link->poll->trashed(),403);
 $submission->excluded=!$submission->excluded;$submission->save();
