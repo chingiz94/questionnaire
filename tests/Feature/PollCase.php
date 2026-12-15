@@ -22,7 +22,6 @@ abstract class PollCase extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
-        $this->withoutVite();
         $this->seed();
         $this->poll = Poll::with('questions.options')->firstOrFail();
         $this->link = $this->poll->links()->firstOrFail();

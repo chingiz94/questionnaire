@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>@yield('title') · Admin Polls</title>
-@vite(['resources/css/app.css','resources/js/app.js'])
+<link rel="stylesheet" href="/app.css"><script src="/app.js" defer></script>
 </head>
 <body>
 @if(request()->is('admin/*') && !request()->is('admin/login'))

@@ -1,7 +1,7 @@
 @extends('layout')
 @section('title','Опрос')
 @section('content')
-<form class="public" method="post" action="/{{ $link->code }}" x-data="{valid:false}" x-init="$nextTick(()=>valid=checkSurvey($root))" @input="$nextTick(()=>valid=checkSurvey($root))">
+<form class="public" method="post" action="/{{ $link->code }}">
 @csrf
 <input type="hidden" name="nonce" value="{{ $nonce }}">
 <section class="hero">@include('ribbon')
@@ -32,6 +32,6 @@
 <p class="field-error">{{ $errors->first($key) ?: $errors->first($key.'.*') ?: $errors->first('other.'.$q->id) }}</p>
 </section>
 @endforeach
-<button class="primary mt-6" :disabled="!valid">Завершить опрос <b>→</b></button>
+<button class="primary mt-6">Завершить опрос <b>→</b></button>
 </form>
 @endsection

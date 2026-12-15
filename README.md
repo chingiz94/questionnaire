@@ -1,12 +1,12 @@
 # Admin Polls · Вариант 3
 
-Управление опросами, анонимная форма и статистика. Laravel 12, Blade, Alpine.js, Tailwind CSS, MySQL 8. Дизайн основан на [WorldSkills](https://github.com/chingiz94/worldskills). Шрифт Manrope собирается локально через Vite.
+Управление опросами, анонимная форма и статистика. Laravel 12, Blade, обычный JavaScript и CSS, MySQL 8. Дизайн основан на [WorldSkills](https://github.com/chingiz94/worldskills). Шрифт Manrope хранится локально в public/fonts.
 
 ![Панель опросов](docs/dashboard.png)
 
 ## Запуск в Open Server Panel
 
-1. Включите PHP 8.3 или 8.4 с расширениями pdo_mysql, mbstring, DOM, XML, fileinfo, curl и MySQL 8. Понадобятся Composer 2 и Node.js 22.12+ с npm. В терминале проверьте `php -v`.
+1. Включите PHP 8.3 или 8.4 с расширениями pdo_mysql, mbstring, DOM, XML, fileinfo, curl и MySQL 8. Нужен Composer 2. Сборка интерфейса не требуется. В терминале проверьте `php -v`.
 2. Создайте две базы. Тестовая база должна быть отдельной, тесты очищают её.
 
 ```sql
@@ -22,8 +22,6 @@ cd questionnaire
 composer install
 php -r "file_exists('.env') || copy('.env.example', '.env');"
 php artisan key:generate
-npm ci
-npm run build
 ```
 
 4. Укажите в `.env` DB_HOST, DB_PORT, DB_USERNAME и DB_PASSWORD вашего модуля MySQL. По умолчанию выбрана база `questionnaire`. Для локального домена задайте APP_URL и укажите корневую папку сайта `public`. Для запуска без домена используйте встроенный сервер.
