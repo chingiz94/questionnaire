@@ -2,6 +2,7 @@
 @section('title','Обзор')
 @section('content')
 @include('tabs')
+@php($base='/admin/polls/'.$poll->id)
 <div class="panel">
 <small>{{ $poll->trashed()?'Удалён':$poll::LABELS[$poll->status] }} · {{ $poll->category->title }}</small>
 <p class="whitespace-pre-line">{{ $poll->description }}</p>
