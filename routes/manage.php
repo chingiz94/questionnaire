@@ -12,3 +12,4 @@ Route::put('polls/{poll}',[PollController::class,'save']);
 Route::delete('polls/{poll}',[PollController::class,'destroy']);
 Route::post('polls/{poll}/copy',[PollController::class,'copy']);
 Route::patch('polls/{poll}/status',[PollController::class,'status']);
+Route::patch('responses/{submission}',[ReportController::class,'exclude']);

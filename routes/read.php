@@ -6,3 +6,6 @@ Route::get('polls/{poll}/links',[LinkController::class,'index']);
 Route::get('polls',[PollController::class,'index']);
 Route::get('archive',[PollController::class,'index']);
 Route::get('polls/{poll}',[PollController::class,'show'])->whereNumber('poll')->withTrashed();
+Route::get('polls/{poll}/responses',[ReportController::class,'responses'])->withTrashed();
+Route::get('polls/{poll}/stats',[ReportController::class,'stats'])->withTrashed();
+Route::get('audit',[ReportController::class,'audit']);
