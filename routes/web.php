@@ -16,3 +16,6 @@ require __DIR__.'/manage.php';
 });
 });
 });
+Route::get('/finished',[PublicController::class,'thanks']);
+Route::get('/{code}',[PublicController::class,'show'])->where('code','[0-9]{10}');
+Route::post('/{code}',[PublicController::class,'store'])->where('code','[0-9]{10}')->middleware('throttle:answers');

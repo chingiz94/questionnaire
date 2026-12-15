@@ -26,3 +26,19 @@ Alpine.data('builder',(rows,errors)=>({
     }
 }))
 Alpine.start()
+
+window.checkSurvey = form => {
+    let valid = true
+    for (const section of form.querySelectorAll('[data-required]')) {
+        const selected = section.querySelectorAll('input:checked')
+        const text = section.querySelector('textarea')
+        const count = text ? Number(!!text.value.trim()) : selected.length
+        if ((count || section.dataset.required==='1') && (count < +section.dataset.min || count > +section.dataset.max)) valid=false
+        const other = section.querySelector('[data-other]')
+        if (other) {
+            other.hidden = other.disabled = !Array.from(selected).some(el => el.value===other.dataset.other)
+            if (!other.disabled && !other.value.trim()) valid=false
+        }
+    }
+    return valid
+}
