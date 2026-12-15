@@ -18,7 +18,7 @@
 <section class="list">
 @forelse($items as $poll)
 <a class="row" href="/admin/polls/{{ $poll->id }}">
-<time>{{ App\Services\Period::show($poll->created_at,'d') }}<em>{{ App\Services\Period::show($poll->created_at,'M') }}</em></time>
+<time>{{ App\Services\Period::show($poll->created_at,'d') }}<em>{{ App\Services\Period::show($poll->created_at,'m') }}</em></time>
 <div><h3>{{ $poll->title }}</h3><p>{{ $poll->category->title }}</p></div>
 <span class="tag {{ $poll->status }}">{{ $poll::LABELS[$poll->status] }}</span>
 <div class="count">{{ $poll->submissions_count }}<p>Ответы</p></div><b class="arrow">→</b></a>

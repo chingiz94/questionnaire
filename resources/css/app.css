@@ -118,3 +118,7 @@ input:is([type=checkbox],[type=radio]){width:18px;height:18px;flex:none;display:
 .public .hero .ribbon{opacity:.24;left:60%}
 progress{width:100%;accent-color:var(--accent);height:10px}
 @media(max-width:1000px){nav{flex-wrap:wrap;height:auto;padding-top:14px;gap:9px}.menu{order:3;width:100%;overflow:auto;gap:20px;flex-wrap:nowrap;white-space:nowrap}.menu a,.menu .active{display:block;line-height:44px;font-size:14px}.panel{padding:16px}.tools{gap:8px}.row div:first-of-type{flex-basis:60%}.filters label{flex-basis:130px}}
+@media(max-width:600px){
+.menu{flex-wrap:wrap;gap:0 15px;padding:5px 0 9px}
+.menu a,.menu .active{line-height:32px;font-size:13px}
+}
